@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+
+<html lang="ko"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Step 4: Document Generation (Tablet)</title>
+<!-- Tailwind CSS v3 CDN -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Google Fonts: Inter & Pretendard (Alternative via JP subset for better KR support) -->
+<link as="style" crossorigin="" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css" rel="stylesheet"/>
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#5048e5',
+            brand: {
+              50: '#f5f5fe',
+              100: '#ececfd',
+              500: '#5048e5',
+              600: '#4338ca',
+              700: '#3730a3',
+            }
+          },
+          fontFamily: {
+            sans: ['Pretendard', 'Inter', 'ui-sans-serif', 'system-ui'],
+          },
+          borderRadius: {
+            'custom': '8px',
+          }
+        }
+      }
+    }
+  </script>
+<style data-purpose="custom-layout">
+    /* Custom scrollbar for better UI */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f1f1;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #c7d2fe;
+      border-radius: 10px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #5048e5;
+    }
+    
+    /* Document sidebar transition */
+    #document-sidebar {
+      transition: width 0.3s ease-in-out;
+    }
+
+    .markdown-content h1 { font-size: 1.5rem; font-weight: 700; margin-bottom: 1rem; }
+    .markdown-content h2 { font-size: 1.25rem; font-weight: 600; margin-top: 1.5rem; margin-bottom: 0.75rem; }
+    .markdown-content p { margin-bottom: 1rem; line-height: 1.6; color: #374151; }
+    .markdown-content ul { list-style-type: disc; padding-left: 1.5rem; margin-bottom: 1rem; }
+  </style>
+</head>
+<body class="bg-gray-50 font-sans text-gray-900 antialiased h-screen overflow-hidden">
+<!-- BEGIN: MainContainer -->
+<div class="flex h-full w-full overflow-hidden">
+<!-- BEGIN: LeftSidebar (Collapsible/Narrow for Tablet) -->
+<aside class="w-64 bg-white border-r border-gray-200 flex flex-col shrink-0" data-purpose="sidebar-container" id="document-sidebar">
+<div class="p-4 border-bottom border-gray-100 flex items-center justify-between">
+<h2 class="text-sm font-bold text-gray-700">문서 목록</h2>
+<button class="text-gray-400 hover:text-primary lg:hidden" title="접기">
+<svg class="h-5 w-5" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M11 19l-7-7 7-7m8 14l-7-7 7-7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</button>
+</div>
+<!-- Document List Items -->
+<nav class="flex-1 overflow-y-auto p-2 space-y-1" data-purpose="document-navigation">
+<button class="w-full flex items-center p-3 text-sm font-medium text-white bg-primary rounded-custom shadow-sm">
+<svg class="mr-3 h-5 w-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+          프로젝트 개요
+        </button>
+<button class="w-full flex items-center p-3 text-sm font-medium text-gray-600 hover:bg-brand-50 hover:text-primary rounded-custom">
+<svg class="mr-3 h-5 w-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+          시스템 아키텍처
+        </button>
+<button class="w-full flex items-center p-3 text-sm font-medium text-gray-600 hover:bg-brand-50 hover:text-primary rounded-custom">
+<svg class="mr-3 h-5 w-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+          데이터 모델링 (ERD)
+        </button>
+<button class="w-full flex items-center p-3 text-sm font-medium text-gray-600 hover:bg-brand-50 hover:text-primary rounded-custom">
+<svg class="mr-3 h-5 w-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+          API 명세서
+        </button>
+<button class="w-full flex items-center p-3 text-sm font-medium text-gray-600 hover:bg-brand-50 hover:text-primary rounded-custom">
+<svg class="mr-3 h-5 w-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+          UI/UX 가이드라인
+        </button>
+</nav>
+<!-- Token Usage indicator at bottom of sidebar -->
+<div class="p-4 bg-gray-50 border-t border-gray-200" data-purpose="token-usage">
+<div class="flex justify-between text-xs text-gray-500 mb-1">
+<span>토큰 사용량</span>
+<span>78%</span>
+</div>
+<div class="w-full bg-gray-200 rounded-full h-1.5">
+<div class="bg-primary h-1.5 rounded-full" style="width: 78%"></div>
+</div>
+<p class="mt-2 text-[10px] text-gray-400">GPT-4o 기반 생성 중</p>
+</div>
+</aside>
+<!-- END: LeftSidebar -->
+<!-- BEGIN: MainContent -->
+<main class="flex-1 flex flex-col bg-white overflow-hidden" data-purpose="main-dashboard">
+<!-- Top Header -->
+<header class="h-16 border-b border-gray-200 flex items-center justify-between px-6 shrink-0 bg-white">
+<div class="flex items-center space-x-4">
+<button class="lg:hidden p-1 text-gray-500" data-purpose="sidebar-toggle">
+<svg class="h-6 w-6" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</button>
+<h1 class="text-lg font-bold text-gray-800">Step 4: 문서 생성 (Tablet)</h1>
+</div>
+<div class="flex items-center space-x-3">
+<!-- Regenerate All Button -->
+<button class="inline-flex items-center px-4 py-2 bg-brand-50 border border-brand-500 text-primary text-sm font-semibold rounded-custom hover:bg-brand-100 transition-colors">
+<svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+            전체 다시 생성
+          </button>
+<button class="inline-flex items-center px-4 py-2 bg-primary text-white text-sm font-semibold rounded-custom hover:bg-brand-600 transition-colors shadow-md shadow-brand-500/20">
+            문서 완료 및 저장
+          </button>
+</div>
+</header>
+<!-- Editor/Viewer Layout -->
+<div class="flex-1 flex overflow-hidden">
+<!-- Markdown Editor Container -->
+<div class="flex-1 flex flex-col border-r border-gray-100" data-purpose="editor-view">
+<div class="bg-gray-50 px-6 py-2 border-b border-gray-200 flex justify-between items-center shrink-0">
+<span class="text-xs font-semibold text-gray-500 uppercase tracking-wider">Markdown Editor</span>
+<div class="flex space-x-4">
+<button class="text-gray-400 hover:text-gray-600" title="Bold"><svg class="h-4 w-4" fill="currentColor" viewbox="0 0 20 20"><path d="M10 2a1 1 0 00-1 1v1a1 1 0 002 0V3a1 1 0 00-1-1zM4 4h3a3 3 0 010 6H4a3 3 0 010-6zm3 8h4a3 3 0 010 6H7a3 3 0 010-6z"></path></svg></button>
+<button class="text-gray-400 hover:text-gray-600 italic" title="Italic">I</button>
+<button class="text-gray-400 hover:text-gray-600" title="Link"><svg class="h-4 w-4" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg></button>
+</div>
+</div>
+<textarea class="flex-1 w-full p-6 text-sm font-mono text-gray-700 bg-white border-none focus:ring-0 resize-none overflow-y-auto" data-purpose="raw-markdown-input" spellcheck="false"># 프로젝트 개요: DevPlan Generator
+
+## 1. 프로젝트 목적
+사용자의 요구사항을 분석하여 개발에 필요한 모든 설계 문서를 AI를 통해 자동으로 생성하는 도구입니다.
+
+## 2. 주요 기능
+- 사용자 프롬프트 기반 요구사항 분석
+- 시스템 아키텍처 다이어그램 설계
+- DB 스키마 및 API 엔드포인트 자동 생성
+- 실시간 문서 편집 및 내보내기
+
+## 3. 기대 효과
+- 초기 기획 및 설계 단계 시간 단축 (최대 80%)
+- 개발팀 간의 명확한 커뮤니케이션 가이드 제공
+- 일관된 문서 포맷 유지</textarea>
+</div>
+<!-- Markdown Preview Container -->
+<div class="flex-1 flex flex-col bg-gray-50/50" data-purpose="preview-view">
+<div class="bg-gray-50 px-6 py-2 border-b border-gray-200 shrink-0">
+<span class="text-xs font-semibold text-gray-500 uppercase tracking-wider">Live Preview</span>
+</div>
+<div class="flex-1 p-8 overflow-y-auto markdown-content" data-purpose="rendered-content">
+<h1 class="text-primary border-b-2 border-brand-100 pb-2">프로젝트 개요: DevPlan Generator</h1>
+<h2>1. 프로젝트 목적</h2>
+<p>사용자의 요구사항을 분석하여 개발에 필요한 모든 설계 문서를 AI를 통해 자동으로 생성하는 도구입니다.</p>
+<h2>2. 주요 기능</h2>
+<ul class="space-y-1">
+<li>사용자 프롬프트 기반 요구사항 분석</li>
+<li>시스템 아키텍처 다이어그램 설계</li>
+<li>DB 스키마 및 API 엔드포인트 자동 생성</li>
+<li>실시간 문서 편집 및 내보내기</li>
+</ul>
+<div class="mt-6 p-4 bg-yellow-50 border-l-4 border-yellow-400 rounded-r-custom">
+<div class="flex">
+<div class="flex-shrink-0">
+<svg class="h-5 w-5 text-yellow-400" fill="currentColor" viewbox="0 0 20 20"><path clip-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" fill-rule="evenodd"></path></svg>
+</div>
+<div class="ml-3">
+<p class="text-sm text-yellow-700">
+                    일부 이미지가 아직 생성 중입니다. '전체 다시 생성'을 클릭하여 누락된 다이어그램을 보충할 수 있습니다.
+                  </p>
+</div>
+</div>
+</div>
+<h2>3. 기대 효과</h2>
+<p>초기 기획 및 설계 단계 시간을 획기적으로 단축하며, 일관성 있는 개발 가이드를 팀원 모두에게 공유할 수 있습니다.</p>
+</div>
+</div>
+</div>
+<!-- Action Footer for Mobile/Tablet context -->
+<footer class="h-12 border-t border-gray-200 bg-white flex items-center justify-between px-6 text-[11px] text-gray-400 shrink-0">
+<div>DevPlan Generator v1.0.4</div>
+<div class="flex items-center space-x-4">
+<span class="flex items-center"><span class="w-2 h-2 rounded-full bg-green-500 mr-2"></span>AI 서버 정상</span>
+<span>마지막 저장: 2분 전</span>
+</div>
+</footer>
+</main>
+<!-- END: MainContent -->
+</div>
+<!-- END: MainContainer -->
+<!-- BEGIN: InteractiveScripts -->
+<script data-purpose="ui-interactions">
+    // Mock interaction for the sidebar toggle on tablet
+    const sidebar = document.getElementById('document-sidebar');
+    const toggleBtn = document.querySelector('[data-purpose="sidebar-toggle"]');
+    
+    toggleBtn.addEventListener('click', () => {
+      if (sidebar.style.width === '0px' || sidebar.classList.contains('hidden')) {
+        sidebar.style.width = '256px';
+        sidebar.classList.remove('hidden');
+      } else {
+        sidebar.style.width = '0px';
+        setTimeout(() => sidebar.classList.add('hidden'), 300);
+      }
+    });
+  </script>
+<!-- END: InteractiveScripts -->
+</body></html>

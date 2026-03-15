@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="ko"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#7f0df2",
+                        "background-light": "#f7f5f8",
+                        "background-dark": "#191022",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "Pretendard", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Inter', 'Pretendard', sans-serif;
+        }
+        .glass-card {
+            background: rgba(127, 13, 242, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(127, 13, 242, 0.1);
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 antialiased">
+<div class="relative flex min-h-screen w-full flex-col overflow-x-hidden">
+<!-- Navigation -->
+<header class="sticky top-0 z-50 w-full border-b border-primary/10 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md">
+<div class="container mx-auto flex h-16 items-center justify-between px-6 lg:px-20">
+<div class="flex items-center gap-2 text-primary">
+<span class="material-symbols-outlined text-3xl">terminal</span>
+<h2 class="text-xl font-bold tracking-tight text-slate-900 dark:text-slate-100">DevPlan</h2>
+</div>
+<nav class="hidden md:flex items-center gap-8">
+<a class="text-sm font-medium hover:text-primary transition-colors" href="#">Process</a>
+<a class="text-sm font-medium hover:text-primary transition-colors" href="#">Features</a>
+<a class="text-sm font-medium hover:text-primary transition-colors" href="#">Pricing</a>
+<a class="text-sm font-medium hover:text-primary transition-colors" href="#">Community</a>
+</nav>
+<div class="flex items-center gap-4">
+<button class="hidden sm:flex h-10 items-center justify-center rounded-lg bg-primary px-6 text-sm font-bold text-white shadow-lg shadow-primary/20 hover:bg-primary/90 transition-all">
+                        Get Started
+                    </button>
+<div class="size-10 rounded-full bg-primary/20 flex items-center justify-center border border-primary/30 overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="User profile avatar illustration" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBGZd4Ef7N4eWFsa7ClWgv9_F-viF4PBYs9Eh_2psiW30jjCauqgfrZl5i8q4uVbQl4yLZLvYOsrDOSxPe-Kx-OirBbyfeamxKBwNtt5E57A1JCIasvKe_14KrP2kFRlpsf5sojTKFc83UBiPPaLxLagohbvUFprIAeywdi6usAOD-ByvzCk78rYMPgShldLbSGJTJIbDB07Tio8b_o75JMQxjPQhSJrF6dudZMsdUHAZgOO5OCnbNNINz7oswN_aooHqF6tC0ZlKI"/>
+</div>
+</div>
+</div>
+</header>
+<main class="flex-1">
+<!-- Hero Section -->
+<section class="relative overflow-hidden py-20 lg:py-32">
+<div class="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_50%_50%,rgba(127,13,242,0.15),transparent_70%)]"></div>
+<div class="container mx-auto px-6 lg:px-20">
+<div class="flex flex-col items-center text-center gap-8">
+<div class="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-primary">
+<span class="relative flex h-2 w-2">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
+</span>
+                            v2.0 Beta Now Available
+                        </div>
+<h1 class="max-w-4xl text-5xl font-black leading-[1.1] tracking-tight text-slate-900 dark:text-white lg:text-7xl">
+                            AI와 함께하는<br/>
+<span class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-purple-400">프로젝트 기획의 혁신</span>
+</h1>
+<p class="max-w-2xl text-lg text-slate-600 dark:text-slate-400">
+                            복잡한 개발 계획 수립, 이제 AI가 제안하는 최적의 로드맵으로 시작하세요.<br class="hidden md:block"/> 아이디어에서 코드 구조까지 단 몇 분 만에 완성됩니다.
+                        </p>
+<div class="flex flex-col sm:flex-row gap-4 mt-4">
+<button class="flex h-14 min-w-[200px] items-center justify-center rounded-xl bg-primary px-8 text-base font-bold text-white shadow-xl shadow-primary/30 hover:scale-105 transition-transform">
+                                시작하기
+                            </button>
+<button class="flex h-14 min-w-[200px] items-center justify-center rounded-xl border border-primary/30 bg-white/5 px-8 text-base font-bold backdrop-blur-sm hover:bg-white/10 transition-all">
+                                데모 보기
+                            </button>
+</div>
+<!-- Hero Graphic -->
+<div class="mt-16 w-full max-w-5xl rounded-2xl border border-primary/20 bg-slate-900/50 p-2 shadow-2xl overflow-hidden aspect-video">
+<div class="relative w-full h-full rounded-xl overflow-hidden bg-background-dark" style="background-image: linear-gradient(45deg, rgba(127, 13, 242, 0.2) 0%, rgba(25, 16, 34, 1) 100%);">
+<img class="w-full h-full object-cover opacity-60" data-alt="Futuristic dark UI interface showing AI development roadmap" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBc67tcnARPUdQgmcAhgxYadpHJpfVt-HpnlZp1cgGj1D-Kt76XiBZXhwP-50C5Bsgl9Td-iw2XL_-CNylVscSvP4ByL_kcBQM8x0jmgdKdXKhfoZ3ycCqm0dRVDpFX0juJEl1sFFIHFcrS5D3Aov9N-coj8eNUArFEqDwAe3cltqcjnc71uh7gqtxEhUNxYlUZ-KBqmK4ivvAiTJvivCr8d4TxiPKZIMyheorSPF4Kngf8dqaGa9lno_6uQp8P0D9fg9SgG1ddB0Q"/>
+<div class="absolute inset-0 flex items-center justify-center">
+<div class="grid grid-cols-3 gap-4 w-2/3 opacity-80">
+<div class="h-32 rounded-lg bg-primary/20 border border-primary/30 blur-sm"></div>
+<div class="h-32 rounded-lg bg-primary/40 border border-primary/30"></div>
+<div class="h-32 rounded-lg bg-primary/20 border border-primary/30 blur-sm"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 6-Step Process -->
+<section class="py-24 bg-slate-50 dark:bg-slate-900/30">
+<div class="container mx-auto px-6 lg:px-20">
+<div class="mb-16 text-center lg:text-left">
+<h2 class="text-3xl font-bold tracking-tight text-slate-900 dark:text-white lg:text-4xl">6-Step Process</h2>
+<p class="mt-4 text-slate-600 dark:text-slate-400">아이디어가 현실이 되는 가장 빠른 방법</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+<!-- Step 1 -->
+<div class="group relative flex flex-col gap-6 rounded-2xl border border-primary/10 bg-white dark:bg-background-dark/50 p-8 shadow-sm hover:border-primary/40 transition-all">
+<div class="flex h-12 w-12 items-center justify-center rounded-lg bg-primary/10 text-primary group-hover:bg-primary group-hover:text-white transition-colors">
+<span class="material-symbols-outlined">lightbulb</span>
+</div>
+<div>
+<h3 class="text-xl font-bold text-slate-900 dark:text-white">아이디어 입력</h3>
+<p class="mt-2 text-slate-600 dark:text-slate-400">프로젝트의 핵심 아이디어와 비전을 입력합니다.</p>
+</div>
+<img class="mt-auto h-32 w-full rounded-lg object-cover opacity-50 grayscale group-hover:grayscale-0 transition-all" data-alt="Abstract icon representing creative brainstorming process" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBAjeHEQYbznLHTF52yHBMx89e5fgOCZDPwkyPg6nj1YOsCbKQmZWtQFBlbhGWYNpLJppZaIUYCA_hF7AgUOutA1Gq0bjna8jgznNQdRwYVtid3OUvCLgx_TVq16IV2dT5LL70229YbiPoRPe-rx89NbF43gw2Mmo1PcK-S8baC1aB72LLez4Shr3aUD_xWSbWXqxV0PVizySao7nlscl5ZOQNbBjYkt9CjCOMNvS8R2IW7oPS-28zP7IDnkMMhj3TPaNSjhh2jZ2k"/>
+</div>
+<!-- Step 2 -->
+<div class="group relative flex flex-col gap-6 rounded-2xl border border-primary/10 bg-white dark:bg-background-dark/50 p-8 shadow-sm hover:border-primary/40 transition-all">
+<div class="flex h-12 w-12 items-center justify-center rounded-lg bg-primary/10 text-primary group-hover:bg-primary group-hover:text-white transition-colors">
+<span class="material-symbols-outlined">analytics</span>
+</div>
+<div>
+<h3 class="text-xl font-bold text-slate-900 dark:text-white">요구사항 분석</h3>
+<p class="mt-2 text-slate-600 dark:text-slate-400">AI가 기능적/비기능적 요구사항을 자동으로 도출합니다.</p>
+</div>
+<img class="mt-auto h-32 w-full rounded-lg object-cover opacity-50 grayscale group-hover:grayscale-0 transition-all" data-alt="Data analysis visualization with futuristic charts" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCBpND7apXM0LRLAYtN3nESkVQHkkSom36HT5KkHnWeQlH6XqAtmygyXpzngRc7ow6OiN9flQYs5ik4wDrx617H953WMcwHa7hhANX_94s2dkwmq9pCAIKt-TtBT4CLnJtf2ZhznOXXhQmysrU5auLxdxoj97NMGA6ZGSIwOiXsuIyrHI9-3OVQXP457UcCXvFqqsO_6Ru0iWGnASoD6y0GLIJFTHToOLRziIsFo953Wzrwh7LvM24qpSmh3ELiMCeYlfp294XpnRA"/>
+</div>
+<!-- Step 3 -->
+<div class="group relative flex flex-col gap-6 rounded-2xl border border-primary/10 bg-white dark:bg-background-dark/50 p-8 shadow-sm hover:border-primary/40 transition-all">
+<div class="flex h-12 w-12 items-center justify-center rounded-lg bg-primary/10 text-primary group-hover:bg-primary group-hover:text-white transition-colors">
+<span class="material-symbols-outlined">layers</span>
+</div>
+<div>
+<h3 class="text-xl font-bold text-slate-900 dark:text-white">기술 스택 추천</h3>
+<p class="mt-2 text-slate-600 dark:text-slate-400">최적화된 프레임워크와 데이터베이스를 제안합니다.</p>
+</div>
+<img class="mt-auto h-32 w-full rounded-lg object-cover opacity-50 grayscale group-hover:grayscale-0 transition-all" data-alt="Logos of various programming frameworks arranged artistically" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC1IOWoBzRgik0MS_GNll5gL03l5ENjZ7zhGBF_Pz3FI_S0Xb5-l1cpH-l-fa5PP1m6q0KU-EeZ9PghGzToH7PACVr85I0Kqm2Rgy4ByBqJTKzmfeJIrCzCzbJN6VMMRQZjZtI2vQhPHs8m4r9C_5kkdTtqyHC8w13kyKIY6Ze57edYFecP9mJGMkQlxihtwocU3Z48qXANcC8Gn24KOukAdM3ApWQXgSNuWL2MuJbtelv-jm0WI7BPPZinVbGfpZuKl4cmsAUubzE"/>
+</div>
+<!-- Step 4 -->
+<div class="group relative flex flex-col gap-6 rounded-2xl border border-primary/10 bg-white dark:bg-background-dark/50 p-8 shadow-sm hover:border-primary/40 transition-all">
+<div class="flex h-12 w-12 items-center justify-center rounded-lg bg-primary/10 text-primary group-hover:bg-primary group-hover:text-white transition-colors">
+<span class="material-symbols-outlined">account_tree</span>
+</div>
+<div>
+<h3 class="text-xl font-bold text-slate-900 dark:text-white">아키텍처 설계</h3>
+<p class="mt-2 text-slate-600 dark:text-slate-400">시스템 구조와 데이터 흐름도를 시각화합니다.</p>
+</div>
+<img class="mt-auto h-32 w-full rounded-lg object-cover opacity-50 grayscale group-hover:grayscale-0 transition-all" data-alt="Technical architecture diagram with interconnected nodes" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBZgjCKds2Y7npPRA8JtZKtV1cxNNoWLigBO8XHloOasaQPZ0URTOOLRbSwuQlGWFdHh6NInECXMQM8e2f3YHi5tybG-fWjNI2mFa1hu0qdx6p1kB2VHCtbQoDBR0_KkckWNsJIC6e20xdta3-KOP_FNdvIgl-8PHY2Si6IVeOOJx6jkkc3yI_7igo7hemec_d3I9Bge1UdA7SwmMHG3jwz3wADCj0ogH513Pp_IZS-PTuOpd7NHZSlPo8eOqwM26NtanDa4EIIsxc"/>
+</div>
+<!-- Step 5 -->
+<div class="group relative flex flex-col gap-6 rounded-2xl border border-primary/10 bg-white dark:bg-background-dark/50 p-8 shadow-sm hover:border-primary/40 transition-all">
+<div class="flex h-12 w-12 items-center justify-center rounded-lg bg-primary/10 text-primary group-hover:bg-primary group-hover:text-white transition-colors">
+<span class="material-symbols-outlined">assignment</span>
+</div>
+<div>
+<h3 class="text-xl font-bold text-slate-900 dark:text-white">태스크 분할</h3>
+<p class="mt-2 text-slate-600 dark:text-slate-400">개발 단위별로 상세 티켓과 작업을 생성합니다.</p>
+</div>
+<img class="mt-auto h-32 w-full rounded-lg object-cover opacity-50 grayscale group-hover:grayscale-0 transition-all" data-alt="Kanban board with task cards illustration" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDHykhybdFoKeaWrKj9JmNh9vpDqNGsB9ra-rwY8BRpcBUbqn7bgDRd98AOBr6GJLk_smjjr8sdbmpN6IYZUOTNgqn-163iwOOYV2RFMFEwPepD2MagYkE5wbO_4d64QOgP9eMOba-aLZ48C8Cd4R45FpJbGZipAg3Qyl25neU77tsonFDcUJHhiZ0eokc3RxfWq7nQbODr2Dy1KFrtcUsScFkEMM-Yz5dxXGZq_2nXgnNrF3TIhMVER5_33wApMeZIsI1_X6uLGrE"/>
+</div>
+<!-- Step 6 -->
+<div class="group relative flex flex-col gap-6 rounded-2xl border border-primary/10 bg-white dark:bg-background-dark/50 p-8 shadow-sm hover:border-primary/40 transition-all">
+<div class="flex h-12 w-12 items-center justify-center rounded-lg bg-primary/10 text-primary group-hover:bg-primary group-hover:text-white transition-colors">
+<span class="material-symbols-outlined">event_available</span>
+</div>
+<div>
+<h3 class="text-xl font-bold text-slate-900 dark:text-white">일정 산출</h3>
+<p class="mt-2 text-slate-600 dark:text-slate-400">예상 개발 기간과 마일스톤을 설정합니다.</p>
+</div>
+<img class="mt-auto h-32 w-full rounded-lg object-cover opacity-50 grayscale group-hover:grayscale-0 transition-all" data-alt="Project timeline gantt chart visualization" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDCcIz-gIoKfUBoNmSxmaiKM6uHI-w4ZUJ-QmRIClPiBFiPd0ImCvs9-wW7xGG-AFFutZw0Z09vn-66nmCrsGfZzxnb5loaVYkFKGmskb6qsS6UUbcS0ewX5P_tjOVrmW6ia1VdyGbko4Y0tvsp9ZutY2f3d_IEm95Vmt9w7kHM-Oey5Fwe1HskspuSwmPjJTqx_PXlXl7rkyNpeoI9WvIoh3IBuDIPIGRHiZSlfWifMuE1UYxGZJ1fEtVbA2MsdbK9QpNyXJ8V2eY"/>
+</div>
+</div>
+</div>
+</section>
+<!-- CTA Section -->
+<section class="py-24">
+<div class="container mx-auto px-6 lg:px-20">
+<div class="relative overflow-hidden rounded-3xl bg-primary px-8 py-20 text-center shadow-2xl">
+<div class="absolute inset-0 bg-[url('https://placeholder.pics/svg/1000')] opacity-10 mix-blend-overlay" data-alt="Subtle geometric pattern background"></div>
+<div class="relative z-10 flex flex-col items-center gap-6">
+<h2 class="text-3xl font-black text-white lg:text-5xl">지금 바로 혁신을 경험하세요</h2>
+<p class="max-w-xl text-lg text-primary-light text-white/80">
+                                DevPlan Generator와 함께라면 기획 시간이 80% 단축됩니다.<br/> 팀의 생산성을 다음 단계로 끌어올리세요.
+                            </p>
+<button class="mt-4 flex h-14 min-w-[240px] items-center justify-center rounded-xl bg-white px-8 text-base font-bold text-primary shadow-lg hover:bg-slate-50 transition-colors">
+                                무료로 시작하기
+                            </button>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="border-t border-primary/10 bg-background-light dark:bg-background-dark py-16">
+<div class="container mx-auto px-6 lg:px-20">
+<div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-12">
+<div class="col-span-2 lg:col-span-2">
+<div class="flex items-center gap-2 text-primary mb-6">
+<span class="material-symbols-outlined text-3xl">terminal</span>
+<h2 class="text-xl font-bold tracking-tight text-slate-900 dark:text-slate-100">DevPlan</h2>
+</div>
+<p class="max-w-xs text-sm text-slate-600 dark:text-slate-400">
+                            AI 기반 차세대 프로젝트 기획 자동화 플랫폼. 복잡한 설계를 쉽고 빠르게 해결하세요.
+                        </p>
+</div>
+<div>
+<h4 class="font-bold mb-6">Product</h4>
+<ul class="space-y-4 text-sm text-slate-600 dark:text-slate-400">
+<li><a class="hover:text-primary transition-colors" href="#">Features</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Integrations</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Pricing</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Changelog</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-bold mb-6">Resources</h4>
+<ul class="space-y-4 text-sm text-slate-600 dark:text-slate-400">
+<li><a class="hover:text-primary transition-colors" href="#">Documentation</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">API Reference</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Community</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Guides</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-bold mb-6">Company</h4>
+<ul class="space-y-4 text-sm text-slate-600 dark:text-slate-400">
+<li><a class="hover:text-primary transition-colors" href="#">About Us</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Careers</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Privacy</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Terms</a></li>
+</ul>
+</div>
+</div>
+<div class="mt-16 border-t border-primary/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-slate-500">
+<p>© 2024 DevPlan Generator. All rights reserved.</p>
+<div class="flex gap-6">
+<a class="hover:text-primary transition-colors" href="#">Twitter</a>
+<a class="hover:text-primary transition-colors" href="#">GitHub</a>
+<a class="hover:text-primary transition-colors" href="#">LinkedIn</a>
+</div>
+</div>
+</div>
+</footer>
+</div>
+</body></html>

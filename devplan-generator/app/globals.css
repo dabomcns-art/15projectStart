@@ -1,0 +1,183 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root, .theme-dark {
+    --background: 270 37% 10%;
+    --foreground: 260 10% 95%;
+    --card: 270 30% 13%;
+    --card-foreground: 260 10% 95%;
+    --primary: 272 93% 50%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 270 25% 16%;
+    --secondary-foreground: 260 10% 90%;
+    --muted: 270 20% 19%;
+    --muted-foreground: 260 10% 55%;
+    --accent: 272 93% 50%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 72% 51%;
+    --border: 270 25% 18%;
+    --input: 270 25% 14%;
+    --ring: 272 93% 50%;
+  }
+
+  .theme-ocean {
+    --background: 210 40% 96%;
+    --foreground: 215 25% 15%;
+    --card: 0 0% 100%;
+    --card-foreground: 215 25% 15%;
+    --primary: 217 91% 50%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 210 30% 92%;
+    --secondary-foreground: 215 20% 30%;
+    --muted: 210 25% 90%;
+    --muted-foreground: 215 15% 45%;
+    --accent: 217 91% 50%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 72% 51%;
+    --border: 210 20% 88%;
+    --input: 210 25% 94%;
+    --ring: 217 91% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', 'Pretendard', 'Noto Sans KR', system-ui, sans-serif;
+  }
+}
+
+@layer utilities {
+  .gradient-purple {
+    background: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--accent)) 100%);
+  }
+  .gradient-purple-subtle {
+    background: linear-gradient(135deg, hsl(var(--primary) / 0.1) 0%, hsl(var(--accent) / 0.05) 100%);
+  }
+  .text-gradient {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--accent)) 100%);
+  }
+  .glass-card {
+    background: hsl(var(--primary) / 0.05);
+    backdrop-filter: blur(10px);
+    border: 1px solid hsl(var(--primary) / 0.1);
+  }
+  .glow-primary {
+    box-shadow: 0 0 40px hsl(var(--primary) / 0.3), 0 0 80px hsl(var(--primary) / 0.1);
+  }
+}
+
+/* Markdown styles */
+.prose-dark {
+  color: hsl(260 10% 85%);
+}
+.prose-dark h1, .prose-dark h2, .prose-dark h3, .prose-dark h4 {
+  color: hsl(260 10% 95%);
+  font-weight: 700;
+}
+.prose-dark h1 { font-size: 1.5rem; margin: 1.5rem 0 0.75rem; }
+.prose-dark h2 { font-size: 1.25rem; margin: 1.25rem 0 0.5rem; }
+.prose-dark h3 { font-size: 1.1rem; margin: 1rem 0 0.5rem; }
+.prose-dark p { margin: 0.5rem 0; line-height: 1.7; }
+.prose-dark ul, .prose-dark ol { margin: 0.5rem 0; padding-left: 1.5rem; }
+.prose-dark li { margin: 0.25rem 0; }
+.prose-dark code {
+  background: hsl(270 25% 16%);
+  padding: 0.15rem 0.4rem;
+  border-radius: 0.25rem;
+  font-size: 0.875rem;
+}
+.prose-dark pre {
+  background: hsl(270 30% 8%);
+  padding: 1rem;
+  border-radius: 0.5rem;
+  overflow-x: auto;
+  margin: 0.75rem 0;
+}
+.prose-dark pre code {
+  background: none;
+  padding: 0;
+}
+.prose-dark table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.75rem 0;
+}
+.prose-dark th, .prose-dark td {
+  border: 1px solid hsl(270 25% 20%);
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+}
+.prose-dark th {
+  background: hsl(270 25% 13%);
+  font-weight: 600;
+}
+.prose-dark a {
+  color: hsl(272 80% 65%);
+  text-decoration: underline;
+}
+.prose-dark blockquote {
+  border-left: 3px solid hsl(272 93% 50%);
+  padding-left: 1rem;
+  margin: 0.75rem 0;
+  color: hsl(260 10% 65%);
+}
+
+/* Code syntax colors */
+.code-keyword { color: #c678dd; }
+.code-string { color: #98c379; }
+.code-variable { color: #e06c75; }
+.code-comment { color: #5c6370; font-style: italic; }
+.code-title { color: #61afef; font-weight: bold; }
+
+/* Ocean theme prose overrides */
+.theme-ocean .prose-dark {
+  color: hsl(215 25% 30%);
+}
+.theme-ocean .prose-dark h1, .theme-ocean .prose-dark h2, .theme-ocean .prose-dark h3, .theme-ocean .prose-dark h4 {
+  color: hsl(215 25% 15%);
+}
+.theme-ocean .prose-dark code {
+  background: hsl(210 30% 92%);
+}
+.theme-ocean .prose-dark pre {
+  background: hsl(215 25% 15%);
+  color: hsl(210 20% 90%);
+}
+.theme-ocean .prose-dark th, .theme-ocean .prose-dark td {
+  border-color: hsl(210 20% 85%);
+}
+.theme-ocean .prose-dark th {
+  background: hsl(210 30% 94%);
+}
+.theme-ocean .prose-dark a {
+  color: hsl(217 91% 50%);
+}
+.theme-ocean .prose-dark blockquote {
+  border-left-color: hsl(217 91% 50%);
+  color: hsl(215 15% 45%);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: hsl(var(--background));
+}
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--muted));
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--muted-foreground));
+}
